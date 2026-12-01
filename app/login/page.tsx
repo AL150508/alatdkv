@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import {
@@ -10,7 +9,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { isAdminAuthenticated } from "@/lib/auth";
 import { LoginForm } from "./LoginForm";
 
 export const metadata = {
@@ -18,12 +16,7 @@ export const metadata = {
   description: "Autentikasi pengelola laboratorium DKV untuk mengakses dashboard admin.",
 };
 
-export default async function LoginPage() {
-  const authenticated = await isAdminAuthenticated();
-  if (authenticated) {
-    redirect("/admin");
-  }
-
+export default function LoginPage() {
   return (
     <main
       className="relative flex min-h-screen items-center justify-center bg-cover bg-center px-4 py-12"
