@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { connection } from "next/server";
 import { ArrowLeft } from "lucide-react";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 import type { Alat, AlatDenganStok } from "@/lib/types";
@@ -10,6 +11,7 @@ export const metadata = {
 };
 
 async function AdminAlatLoader() {
+  await connection();
   const { data: alatRows, error } = await supabaseAdmin
     .from("alat")
     .select("id, nama, kategori, stok, keterangan, gambar_url, aktif, dibuat")

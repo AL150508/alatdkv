@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { connection } from "next/server";
 import { Package } from "lucide-react";
 import { isTerlambat } from "@/lib/peminjaman-utils";
 import { supabaseAdmin } from "@/lib/supabase-admin";
@@ -14,6 +15,7 @@ export const metadata = {
 };
 
 async function AdminPermohonanLoader() {
+  await connection();
   const { data, error } = await supabaseAdmin
     .from("peminjaman_alat")
     .select(

@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { connection } from "next/server";
 import {
   ArrowRight,
   CalendarCheck,
@@ -21,6 +22,7 @@ export const metadata = {
 };
 
 async function DaftarAlatUnggulan() {
+  await connection();
   const daftarAlat = await getAlatAktifDenganStok();
   const tampil = daftarAlat.slice(0, 6);
 
@@ -96,8 +98,15 @@ export default function HomePage() {
     <div className="min-h-screen bg-white text-[#1F2937]">
       <Navbar />
 
-      <section className="border-b border-gray-200 bg-[#F3F4F6]">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
+      <section
+        className="relative overflow-hidden border-b border-gray-200 bg-cover bg-center"
+        style={{ backgroundImage: "url('/images/hero-bg.jpg')" }}
+      >
+        <div
+          className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/85 to-white/45"
+          aria-hidden="true"
+        />
+        <div className="relative z-10 mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
           <div className="max-w-2xl space-y-5">
             <Badge className="bg-red-100 text-[#DC2626] hover:bg-red-100">
               Laboratorium Desain Komunikasi Visual
@@ -105,7 +114,7 @@ export default function HomePage() {
             <h1 className="text-3xl font-extrabold tracking-tight text-[#1F2937] sm:text-4xl lg:text-5xl">
               Peminjaman Alat Lab DKV Lebih Tertib dan Terpantau
             </h1>
-            <p className="text-base leading-relaxed text-gray-600 sm:text-lg">
+            <p className="text-base leading-relaxed text-gray-700 sm:text-lg">
               Cek ketersediaan kamera, lampu studio, mikrofon, hingga pen tablet secara langsung. Ajukan peminjaman dan pantau status persetujuan dalam satu sistem.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -118,13 +127,13 @@ export default function HomePage() {
               </Link>
               <Link
                 href="/ajukan"
-                className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold text-[#1F2937] transition-colors hover:border-[#DC2626] hover:text-[#DC2626]"
+                className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold text-[#1F2937] shadow-xs transition-colors hover:border-[#DC2626] hover:text-[#DC2626]"
               >
                 Ajukan Peminjaman
               </Link>
               <Link
                 href="/cek"
-                className="inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-200/70 hover:text-[#1F2937]"
+                className="inline-flex items-center gap-2 rounded-lg bg-white/80 px-4 py-2.5 text-sm font-semibold text-[#1F2937] transition-colors hover:bg-white hover:text-[#DC2626]"
               >
                 <SearchCheck className="h-4 w-4 text-[#DC2626]" />
                 Cek Status

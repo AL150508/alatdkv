@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { Navbar } from "@/components/Navbar";
 import { getAlatAktifDenganStok } from "@/lib/data-alat";
 import { getTodayWIB } from "@/lib/peminjaman-utils";
@@ -14,6 +15,7 @@ async function AjukanContent({
 }: {
   searchParams: Promise<{ alat?: string }>;
 }) {
+  await connection();
   const { alat } = await searchParams;
   const defaultAlatId = alat ? Number(alat) : undefined;
   const alatList = await getAlatAktifDenganStok();

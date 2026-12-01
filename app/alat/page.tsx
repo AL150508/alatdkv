@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { connection } from "next/server";
 import { Navbar } from "@/components/Navbar";
 import { AlatImage } from "@/components/AlatImage";
 import { Badge } from "@/components/ui/badge";
@@ -18,6 +19,7 @@ async function KatalogContent({
 }: {
   searchParams: Promise<{ kategori?: string }>;
 }) {
+  await connection();
   const { kategori } = await searchParams;
   const activeKategori = kategori ?? "semua";
   const daftarAlat = await getAlatAktifDenganStok(

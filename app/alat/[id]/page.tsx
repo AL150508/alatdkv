@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { ArrowLeft, CalendarClock, CheckCircle2, Package } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { AlatImage } from "@/components/AlatImage";
@@ -18,6 +19,7 @@ async function DetailAlatContent({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await connection();
   const { id } = await params;
   const numericId = Number(id);
 

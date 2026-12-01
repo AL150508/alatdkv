@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { LogOut, Package, ClipboardList } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
@@ -8,6 +9,7 @@ import { isAdminAuthenticated } from "@/lib/auth";
 import { logoutAdminAction } from "@/app/login/actions";
 
 async function AdminAuthGate({ children }: { children: React.ReactNode }) {
+  await connection();
   const authenticated = await isAdminAuthenticated();
   if (!authenticated) {
     redirect("/login");
