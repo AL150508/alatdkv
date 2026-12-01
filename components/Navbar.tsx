@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ShieldCheck } from "lucide-react";
@@ -14,8 +14,76 @@ const navLinks = [
   { href: "/cek", label: "Cek Status" },
 ];
 
-export function Navbar() {
+function DesktopNavLinks() {
   const pathname = usePathname();
+
+  return (
+    <nav className="hidden items-center gap-1 md:flex" aria-label="Navigasi Utama">
+      {navLinks.map((item) => {
+        const isActive =
+          item.href === "/"
+            ? pathname === "/"
+            : pathname.startsWith(item.href);
+
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            className={cn(
+              "rounded-lg px-3.5 py-2 text-sm font-medium transition-colors",
+              isActive
+                ? "bg-red-50 text-[#DC2626]"
+                : "text-[#1F2937] hover:bg-gray-100 hover:text-[#DC2626]"
+            )}
+          >
+            {item.label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
+function MobileNavLinks({ onClose }: { onClose: () => void }) {
+  const pathname = usePathname();
+
+  return (
+    <nav className="flex flex-col gap-1" aria-label="Navigasi Mobile">
+      {navLinks.map((item) => {
+        const isActive =
+          item.href === "/"
+            ? pathname === "/"
+            : pathname.startsWith(item.href);
+
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            onClick={onClose}
+            className={cn(
+              "rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
+              isActive
+                ? "bg-red-50 text-[#DC2626]"
+                : "text-[#1F2937] hover:bg-gray-100"
+            )}
+          >
+            {item.label}
+          </Link>
+        );
+      })}
+      <Link
+        href="/login"
+        onClick={onClose}
+        className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-200 px-3 py-2.5 text-sm font-medium text-[#1F2937] hover:border-[#DC2626] hover:text-[#DC2626]"
+      >
+        <ShieldCheck className="h-4 w-4 text-[#DC2626]" />
+        Masuk Admin Lab
+      </Link>
+    </nav>
+  );
+}
+
+export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -25,29 +93,23 @@ export function Navbar() {
           <Logo size="sm" />
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Navigasi Utama">
-          {navLinks.map((item) => {
-            const isActive =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(item.href);
-
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  "rounded-lg px-3.5 py-2 text-sm font-medium transition-colors",
-                  isActive
-                    ? "bg-red-50 text-[#DC2626]"
-                    : "text-[#1F2937] hover:bg-gray-100 hover:text-[#DC2626]"
-                )}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
+        <Suspense
+          fallback={
+            <nav className="hidden items-center gap-1 md:flex" aria-label="Navigasi Utama">
+              {navLinks.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="rounded-lg px-3.5 py-2 text-sm font-medium text-[#1F2937]"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+          }
+        >
+          <DesktopNavLinks />
+        </Suspense>
 
         <div className="hidden items-center gap-2 md:flex">
           <Link
@@ -72,38 +134,9 @@ export function Navbar() {
 
       {mobileOpen && (
         <div className="border-t border-gray-200 bg-white px-4 py-3 md:hidden">
-          <nav className="flex flex-col gap-1" aria-label="Navigasi Mobile">
-            {navLinks.map((item) => {
-              const isActive =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href);
-
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className={cn(
-                    "rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
-                    isActive
-                      ? "bg-red-50 text-[#DC2626]"
-                      : "text-[#1F2937] hover:bg-gray-100"
-                  )}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-            <Link
-              href="/login"
-              onClick={() => setMobileOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-200 px-3 py-2.5 text-sm font-medium text-[#1F2937] hover:border-[#DC2626] hover:text-[#DC2626]"
-            >
-              <ShieldCheck className="h-4 w-4 text-[#DC2626]" />
-              Masuk Admin Lab
-            </Link>
-          </nav>
+          <Suspense fallback={null}>
+            <MobileNavLinks onClose={() => setMobileOpen(false)} />
+          </Suspense>
         </div>
       )}
     </header>

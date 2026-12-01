@@ -33,6 +33,7 @@ export function AlatImage({
           className
         )}
       >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={gambarUrl}
           alt={nama}

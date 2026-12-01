@@ -82,6 +82,4 @@ Setiap halaman wajib menggunakan komponen React, Tailwind CSS dengan palet merah
 - **Hak Akses Kunci Publik (_Publishable_):** Hanya diizinkan membaca data publik pada tabel alat (katalog), serta tidak memiliki hak akses baca untuk tabel data pribadi peminjam (`peminjaman_alat`)[cite: 17].
 - **Hak Akses Kunci Rahasia (_Service Role_):** Seluruh operasi mutasi data (INSERT, UPDATE, DELETE) serta manajemen backend/admin wajib dijalankan melalui _Server Action_ Next.js menggunakan kunci rahasia di sisi peladen[cite: 17].
 
-```[cite: 17, 18, 19]
-
-```
+CATATAN: Saat memodifikasi file yang sudah ada, tampilkan atau ubah hanya bagian kode yang relevan. Jangan menulis ulang seluruh file jika tidak diperlukan.
